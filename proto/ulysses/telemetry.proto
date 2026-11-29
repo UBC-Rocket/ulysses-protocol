@@ -2,23 +2,77 @@ syntax = "proto3";
 
 package ulysses;
 
-enum FlightState {
-  FLIGHT_STATE_UNSPECIFIED = 0;
-  FLIGHT_STATE_IDLE = 1;
-  FLIGHT_STATE_ESTOP = 2;
-  FLIGHT_STATE_ARMED = 3;
-  FLIGHT_STATE_ASCENT = 4;
-  FLIGHT_STATE_HOVER = 5;
-  FLIGHT_STATE_DESCENT = 6;
+include "ulysses/common.proto"
+
+// Reuseable structures
+// ======================================
+
+// Individual device health
+message DeviceHealth {
+  DeviceId = 1;
+  HealthStatus = 2;
 }
 
-// Telemetry for the control algorithm and sensors
+// Individual IMU measurements
+message ImuMeasurement {
+  DeviceId device = 1;
+  uint32 timestamp_ms = 2; 
+
+  Vec3 acceleration = 3;  // m/s^2
+  Vec3 angular_rate = 4;  // rad/s
+}
+
+// Individual barometer measurements
+message BaroMeasurement {
+  DeviceId device = 1;
+  uint32 timestamp_ms = 2;
+
+  float pressure = 3;     // Pa
+  float temperature = 4;  // Celsius
+}
+
+// ======================================
+
+// Fused telemetry data
+// Periodic: 10 Hz
 message ControllerTelemetry {
   uint32 timestamp_ms = 1;
+
+  Vec3 position = 2;        // m
+  Vec3 velocity = 3;        // m/s
+  Quaternion attitude = 4;
+  Vec3 angular_rate = 5;    // rad/s
 }
 
-// Telemetry for the flight controller management state
+// Overall system state
+// Periodic: 1 Hz + state change
 message SystemTelemetry {
   uint32 timestamp_ms = 1;
+
   FlightState state = 2;
+  HealthStatus health = 3;
+
+  optional float battery_voltage = 4;
+
+  repeated DeviceHealth devices = 5;
+}
+
+// Unfused sensor measurements
+// Enable on request
+message SensorTelemetry {
+  uint32 timestamp_ms = 1;
+
+  repeated ImuMeasurement imus = 2;
+  repeated BaroMeasurement barometers = 3;
+}
+
+// Communication Statisics
+// Enable on request
+message CommunicationStats {
+  uint32 timestamp_ms = 1;
+
+  uint32 tx_count = 2;
+  uint32 rx_count = 3;
+  uint32 crc_error_count = 4;
+  uint32 decode_error_count = 5;
 }

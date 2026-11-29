@@ -2,11 +2,23 @@ syntax = "proto3";
 
 package ulysses;
 
+import "ulysses/common.proto";
 import "ulysses/telemetry.proto";
 
 message Packet {
+  uint32 sequence = 7;
+
   oneof payload {
+    // Downlink
     SystemTelemetry system_telemetry = 1;
     ControllerTelemetry controller_telemetry = 2;
+    SensorTelemetry sensor_telemetry = 3;
+    CommunicationStats communication_stats = 4;
+
+    // Uplink
+    Command command = 5;
+
+    // Downlink reponse
+    CommandResponse command_response = 6;
   }
 }
