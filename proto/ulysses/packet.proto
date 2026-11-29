@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package ulysses;
 
-import "ulysses/common.proto";
+import "ulysses/command.proto";
 import "ulysses/telemetry.proto";
 
 message Packet {

@@ -1,73 +1,67 @@
-syntax = "proto3"; 
+syntax = "proto3";
 
 package ulysses;
 
-import "ulysses/common.proto"
+import "ulysses/common.proto";
 
 message ActionCommand {
-    enum Type {
-        ACTION_UNSPECIFIED = 0;
-    }
+  enum Type {
+    TYPE_ACTION_UNSPECIFIED = 0;
+  }
 
-    Type type = 1;
+  Type type = 1;
 }
 
 // Movement request
-message MoveCommand {
+message MoveCommand {}
 
-}
+message SetPIDGains {}
 
-message SetPIDGains {
-
-}
-
-message SetConfig {
-
-}
+message SetConfig {}
 
 message RequestTelemetry {
-    enum Type {
-        TELEMETRY_UNSPECIFIED = 0;
-        TELEMETRY_SENSOR = 1; 
-        TELEMETRY_COMMUNICATION = 2;
-    }
+  enum Type {
+    TYPE_TELEMETRY_UNSPECIFIED = 0;
+    TYPE_TELEMETRY_SENSOR = 1;
+    TYPE_TELEMETRY_COMMUNICATION = 2;
+  }
 
-    enum Mode {
-        MODE_UNSPECIFIED = 0;
-        MODE_ONCE = 1;
-        MODE_START = 2;
-        MODE_STOP = 3;
-    }
+  enum Mode {
+    MODE_UNSPECIFIED = 0;
+    MODE_ONCE = 1;
+    MODE_START = 2;
+    MODE_STOP = 3;
+  }
 
-    Type type = 1;
-    Mode mode = 2;
+  Type type = 1;
+  Mode mode = 2;
 
-    optional DeviceId device = 3;
+  optional DeviceId device = 3;
 }
 
 // Command Wrapper
 message Command {
-    uint32 request_id = 1; 
+  uint32 request_id = 1;
 
-    oneof payload {
-        ActionCommand action = 2;
-        MoveCommand move = 3;
-        SetPIDGains set_pid_gains = 4;
-        SetConfig set_config = 5;
-        RequestTelemetry request_telemetry = 6;
-    }
+  oneof payload {
+    ActionCommand action = 2;
+    MoveCommand move = 3;
+    SetPIDGains set_pid_gains = 4;
+    SetConfig set_config = 5;
+    RequestTelemetry request_telemetry = 6;
+  }
 }
 
 // Command response
 
 message CommandResponse {
-    enum Result {
-        RESULT_UNSPECIFIED = 0;
-        RESULT_SUCCESS = 1;
-        RESULT_FAILURE = 2;
-    }
+  enum Result {
+    RESULT_UNSPECIFIED = 0;
+    RESULT_SUCCESS = 1;
+    RESULT_FAILURE = 2;
+  }
 
-    uint32 timestamp_ms = 1;
-    uint32 request_id = 2;
-    Result result = 3;
+  uint32 timestamp_ms = 1;
+  uint32 request_id = 2;
+  Result result = 3;
 }

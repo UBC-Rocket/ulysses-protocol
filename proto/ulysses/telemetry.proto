@@ -2,24 +2,24 @@ syntax = "proto3";
 
 package ulysses;
 
-include "ulysses/common.proto"
+import "ulysses/common.proto";
 
 // Reuseable structures
 // ======================================
 
 // Individual device health
 message DeviceHealth {
-  DeviceId = 1;
-  HealthStatus = 2;
+  DeviceId device = 1;
+  HealthStatus status = 2;
 }
 
 // Individual IMU measurements
 message ImuMeasurement {
   DeviceId device = 1;
-  uint32 timestamp_ms = 2; 
+  uint32 timestamp_ms = 2;
 
-  Vec3 acceleration = 3;  // m/s^2
-  Vec3 angular_rate = 4;  // rad/s
+  Vec3 acceleration = 3; // m/s^2
+  Vec3 angular_rate = 4; // rad/s
 }
 
 // Individual barometer measurements
@@ -27,8 +27,8 @@ message BaroMeasurement {
   DeviceId device = 1;
   uint32 timestamp_ms = 2;
 
-  float pressure = 3;     // Pa
-  float temperature = 4;  // Celsius
+  float pressure = 3; // Pa
+  float temperature = 4; // Celsius
 }
 
 // ======================================
@@ -38,10 +38,10 @@ message BaroMeasurement {
 message ControllerTelemetry {
   uint32 timestamp_ms = 1;
 
-  Vec3 position = 2;        // m
-  Vec3 velocity = 3;        // m/s
+  Vec3 position = 2; // m
+  Vec3 velocity = 3; // m/s
   Quaternion attitude = 4;
-  Vec3 angular_rate = 5;    // rad/s
+  Vec3 angular_rate = 5; // rad/s
 }
 
 // Overall system state
