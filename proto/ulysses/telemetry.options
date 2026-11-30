@@ -1,3 +1,3 @@
 ulysses.SystemTelemetry.devices max_count:11 type:FT_STATIC
-ulysses.SystemTelemetry.imus max_count:3 type:FT_STATIC
-ulysses.systemTelemetry.barometers max_count:1 type:FT_STATIC
+ulysses.SensorTelemetry.imus max_count:3 type:FT_STATIC
+ulysses.SensorTelemetry.barometers max_count:1 type:FT_STATIC
