@@ -4,6 +4,7 @@ package ulysses;
 
 import "ulysses/common.proto";
 
+// State change request 
 message ActionCommand {
   enum Type {
     TYPE_ACTION_UNSPECIFIED = 0;
@@ -13,11 +14,28 @@ message ActionCommand {
 }
 
 // Movement request
-message MoveCommand {}
+message MoveCommand {
+    Vec3 position = 1;
+    optional Vec3 velocity = 2;
+}
 
-message SetPIDGains {}
+// TODO: placeholder, structure of old firmware until controls team replies
+message SetPIDGains {
+    Vec3 attitude_kp = 1;
+    Vec3 attitude_kd = 2;
 
-message SetConfig {}
+    Vec3 z_pos_PID = 3;
+    float z_int_limit = 4;
+}
+
+// TODO: placeholder, structure of old firmware until controls team replies
+message SetConfig {
+    float mass = 1; 
+    float T_min = 2;
+    float T_max = 3;
+    float theta_min = 4;
+    float theta_max = 5;
+}
 
 message RequestTelemetry {
   enum Type {
@@ -53,7 +71,6 @@ message Command {
 }
 
 // Command response
-
 message CommandResponse {
   enum Result {
     RESULT_UNSPECIFIED = 0;
