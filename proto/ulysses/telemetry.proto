@@ -3,8 +3,9 @@ syntax = "proto3";
 package ulysses;
 
 import "ulysses/common.proto";
+import "ulysses/math.proto";
 
-// Reuseable structures
+// Reusable structures
 // ======================================
 
 // Individual device health
@@ -66,7 +67,7 @@ message SensorTelemetry {
   repeated BaroMeasurement barometers = 3;
 }
 
-// Communication Statisics
+// Communication Statistics
 // Enable on request
 message CommunicationStats {
   uint32 timestamp_ms = 1;

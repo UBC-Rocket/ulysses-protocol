@@ -18,7 +18,7 @@ message Packet {
     // Uplink
     Command command = 5;
 
-    // Downlink reponse
+    // Downlink response
     CommandResponse command_response = 6;
   }
 }
