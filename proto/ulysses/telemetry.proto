@@ -32,6 +32,7 @@ message SystemTelemetry {
 }
 
 // Communication Statistics
+// Periodic: 1 Hz
 message CommunicationStats {
   uint32 tx_count = 1;
   uint32 rx_count = 2;
