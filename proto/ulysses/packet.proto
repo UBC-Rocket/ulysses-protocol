@@ -6,19 +6,21 @@ import "ulysses/command.proto";
 import "ulysses/telemetry.proto";
 
 message Packet {
-  uint32 sequence = 7;
+  uint32 packet_sequence = 1;
+  optional uint32 timestamp_ms = 2;
 
   oneof payload {
     // Downlink
-    SystemTelemetry system_telemetry = 1;
-    ControllerTelemetry controller_telemetry = 2;
-    SensorTelemetry sensor_telemetry = 3;
-    CommunicationStats communication_stats = 4;
+    SystemTelemetry system_telemetry = 3;
+    ControllerTelemetry controller_telemetry = 4;
+    CommunicationStats communication_stats = 5;
+    CommandResponse command_response = 6;
+
 
     // Uplink
-    Command command = 5;
-
-    // Downlink response
-    CommandResponse command_response = 6;
+    ActionCommand action = 7;
+    MoveCommand move = 8;
+    SetPIDGains set_pid_gains = 9;
+    SetConfig set_config = 10;
   }
 }

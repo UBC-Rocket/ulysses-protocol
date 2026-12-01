@@ -37,39 +37,6 @@ message SetConfig {
     float theta_max = 5;
 }
 
-message RequestTelemetry {
-  enum Type {
-    TYPE_TELEMETRY_UNSPECIFIED = 0;
-    TYPE_TELEMETRY_SENSOR = 1;
-    TYPE_TELEMETRY_COMMUNICATION = 2;
-  }
-
-  enum Mode {
-    MODE_UNSPECIFIED = 0;
-    MODE_ONCE = 1;
-    MODE_START = 2;
-    MODE_STOP = 3;
-  }
-
-  Type type = 1;
-  Mode mode = 2;
-
-  optional DeviceId device = 3;
-}
-
-// Command Wrapper
-message Command {
-  uint32 request_id = 1;
-
-  oneof payload {
-    ActionCommand action = 2;
-    MoveCommand move = 3;
-    SetPIDGains set_pid_gains = 4;
-    SetConfig set_config = 5;
-    RequestTelemetry request_telemetry = 6;
-  }
-}
-
 // Command response
 message CommandResponse {
   enum Result {
@@ -78,7 +45,6 @@ message CommandResponse {
     RESULT_FAILURE = 2;
   }
 
-  uint32 timestamp_ms = 1;
-  uint32 request_id = 2;
-  Result result = 3;
+  uint32 command_sequence = 1;
+  Result result = 2;
 }

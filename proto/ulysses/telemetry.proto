@@ -5,34 +5,11 @@ package ulysses;
 import "ulysses/common.proto";
 import "ulysses/math.proto";
 
-// Reusable structures
-// ======================================
-
 // Individual device health
 message DeviceHealth {
   DeviceId device = 1;
   HealthStatus status = 2;
 }
-
-// Individual IMU measurements
-message ImuMeasurement {
-  DeviceId device = 1;
-  uint32 timestamp_ms = 2;
-
-  Vec3 acceleration = 3; // m/s^2
-  Vec3 angular_rate = 4; // rad/s
-}
-
-// Individual barometer measurements
-message BaroMeasurement {
-  DeviceId device = 1;
-  uint32 timestamp_ms = 2;
-
-  float pressure = 3; // Pa
-  float temperature = 4; // Celsius
-}
-
-// ======================================
 
 // Fused telemetry data
 // Periodic: 10 Hz
@@ -56,15 +33,6 @@ message SystemTelemetry {
   optional float battery_voltage = 4;
 
   repeated DeviceHealth devices = 5;
-}
-
-// Unfused sensor measurements
-// Enable on request
-message SensorTelemetry {
-  uint32 timestamp_ms = 1;
-
-  repeated ImuMeasurement imus = 2;
-  repeated BaroMeasurement barometers = 3;
 }
 
 // Communication Statistics
