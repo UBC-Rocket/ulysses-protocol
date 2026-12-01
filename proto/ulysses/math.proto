@@ -19,3 +19,10 @@ message Quaternion {
   float y = 3;
   float z = 4;
 }
+
+message PID {
+  float kp = 1;
+  float ki = 2;
+  float kd = 3;
+  float int_limit = 4;
+}

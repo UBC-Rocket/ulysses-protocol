@@ -19,16 +19,15 @@ message MoveCommand {
     optional Vec3 velocity = 2;
 }
 
-// TODO: placeholder, structure of old firmware until controls team replies
 message SetPIDGains {
-    Vec3 attitude_kp = 1;
-    Vec3 attitude_kd = 2;
-
-    Vec3 z_pos_PID = 3;
-    float z_int_limit = 4;
+    PID x_pos = 1;
+    PID y_pos = 2;
+    PID z_pos = 3;
+    PID roll = 4;
+    PID pitch = 5;
+    PID yaw = 6;
 }
 
-// TODO: placeholder, structure of old firmware until controls team replies
 message SetConfig {
     float mass = 1; 
     float T_min = 2;
