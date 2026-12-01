@@ -2,10 +2,10 @@ syntax = "proto3";
 
 package ulysses;
 
-import "ulysses/common.proto";
 import "ulysses/math.proto";
 
 // State change request 
+// TODO: implement once the state machine is determined
 message ActionCommand {
   enum Type {
     TYPE_ACTION_UNSPECIFIED = 0;

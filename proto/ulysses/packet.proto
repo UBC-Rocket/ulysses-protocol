@@ -16,7 +16,6 @@ message Packet {
     CommunicationStats communication_stats = 5;
     CommandResponse command_response = 6;
 
-
     // Uplink
     ActionCommand action = 7;
     MoveCommand move = 8;
