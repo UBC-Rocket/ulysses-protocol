@@ -1,0 +1,69 @@
+syntax = "proto3";
+
+package ulysses;
+
+message Vec2 {
+  optional float x = 1;
+  optional float y = 2;
+}
+
+message Vec3 {
+  optional float x = 1;
+  optional float y = 2;
+  optional float z = 3;
+}
+
+message Quaternion {
+  optional float w = 1;
+  optional float x = 2;
+  optional float y = 3;
+  optional float z = 4;
+}
+
+message PID {
+  optional float kp = 1;
+  optional float ki = 2;
+  optional float kd = 3;
+  optional float integral_limit = 4;
+}
+
+enum FlightState {
+  FLIGHT_STATE_UNSPECIFIED = 0;
+  FLIGHT_STATE_IDLE = 1;
+  FLIGHT_STATE_ESTOP = 2;
+  FLIGHT_STATE_ARMED = 3;
+  FLIGHT_STATE_ASCENT = 4;
+  FLIGHT_STATE_HOVER = 5;
+  FLIGHT_STATE_DESCENT = 6;
+}
+
+enum HealthStatus {
+  HEALTH_STATUS_UNSPECIFIED = 0;
+  HEALTH_STATUS_OK = 1;
+  HEALTH_STATUS_ERROR = 2;
+}
+
+enum DeviceId {
+  DEVICE_ID_UNSPECIFIED = 0;
+
+  // CM7
+  DEVICE_ID_IMU1 = 1;
+  DEVICE_ID_IMU2 = 2;
+  DEVICE_ID_IMU3 = 3;
+
+  DEVICE_ID_BARO = 4;
+
+  DEVICE_ID_LIDAR = 5;
+
+  DEVICE_ID_MAG = 6;
+
+  DEVICE_ID_ESC1 = 7;
+  DEVICE_ID_ESC2 = 8;
+
+  // CM4
+  DEVICE_ID_GNSS = 9;
+
+  DEVICE_ID_RADIO = 10;
+
+  DEVICE_ID_SD_CARD = 11;
+}
