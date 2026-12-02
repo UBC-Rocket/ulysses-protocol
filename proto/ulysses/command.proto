@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package ulysses;
 
-import "ulysses/math.proto";
+import "ulysses/common.proto";
 
 // State change request 
 // TODO: implement once the state machine is determined
