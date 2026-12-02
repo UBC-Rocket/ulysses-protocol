@@ -16,25 +16,25 @@ message ActionCommand {
 
 // Movement request
 message MoveCommand {
-    optional Vec3 position = 1;
-    optional Vec3 velocity = 2;
+  Vec3 position = 1;
+  Vec3 velocity = 2;
 }
 
 message SetPIDGains {
-    optional PID x_pos = 1;
-    optional PID y_pos = 2;
-    optional PID z_pos = 3;
-    optional PID roll = 4;
-    optional PID pitch = 5;
-    optional PID yaw = 6;
+  PID x_pos = 1;
+  PID y_pos = 2;
+  PID z_pos = 3;
+  PID roll = 4;
+  PID pitch = 5;
+  PID yaw = 6;
 }
 
 message SetConfig {
-    optional float mass = 1; 
-    optional float T_min = 2;
-    optional float T_max = 3;
-    optional float theta_min = 4;
-    optional float theta_max = 5;
+  optional float mass = 1; 
+  optional float t_min = 2;
+  optional float t_max = 3;
+  optional float theta_min = 4;
+  optional float theta_max = 5;
 }
 
 // Command response

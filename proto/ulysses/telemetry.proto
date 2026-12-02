@@ -14,10 +14,10 @@ message DeviceHealth {
 // Fused telemetry data
 // Periodic: 10 Hz
 message ControllerTelemetry {
-  optional Vec3 position = 1;        // m
-  optional Vec3 velocity = 2;        // m/s
-  optional Quaternion attitude = 3;
-  optional Vec3 angular_rate = 4;    // rad/s
+  Vec3 position = 1;        // m
+  Vec3 velocity = 2;        // m/s
+  Quaternion attitude = 3;
+  Vec3 angular_rate = 4;    // rad/s
 }
 
 // Overall system state
@@ -26,7 +26,7 @@ message SystemTelemetry {
   optional FlightState state = 1;
   optional HealthStatus health = 2;
 
-  repeated float battery_voltages = 3;   // V
+  repeated float cell_voltages = 3;   // V
 
   repeated DeviceHealth devices = 4;
 }
