@@ -11,30 +11,30 @@ message ActionCommand {
     TYPE_ACTION_UNSPECIFIED = 0;
   }
 
-  Type type = 1;
+  optional Type type = 1;
 }
 
 // Movement request
 message MoveCommand {
-    Vec3 position = 1;
+    optional Vec3 position = 1;
     optional Vec3 velocity = 2;
 }
 
 message SetPIDGains {
-    PID x_pos = 1;
-    PID y_pos = 2;
-    PID z_pos = 3;
-    PID roll = 4;
-    PID pitch = 5;
-    PID yaw = 6;
+    optional PID x_pos = 1;
+    optional PID y_pos = 2;
+    optional PID z_pos = 3;
+    optional PID roll = 4;
+    optional PID pitch = 5;
+    optional PID yaw = 6;
 }
 
 message SetConfig {
-    float mass = 1; 
-    float T_min = 2;
-    float T_max = 3;
-    float theta_min = 4;
-    float theta_max = 5;
+    optional float mass = 1; 
+    optional float T_min = 2;
+    optional float T_max = 3;
+    optional float theta_min = 4;
+    optional float theta_max = 5;
 }
 
 // Command response
@@ -45,6 +45,6 @@ message CommandResponse {
     RESULT_FAILURE = 2;
   }
 
-  uint32 command_sequence = 1;
-  Result result = 2;
+  optional uint32 command_sequence = 1;
+  optional Result result = 2;
 }

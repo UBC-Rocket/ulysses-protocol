@@ -6,7 +6,7 @@ import "ulysses/command.proto";
 import "ulysses/telemetry.proto";
 
 message Packet {
-  uint32 packet_sequence = 1;
+  optional uint32 packet_sequence = 1;
   optional uint32 timestamp_ms = 2;
 
   oneof payload {
