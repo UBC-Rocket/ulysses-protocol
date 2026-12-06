@@ -13,28 +13,34 @@ message DeviceHealth {
 // Fused telemetry data
 // Periodic: 10 Hz
 message ControllerTelemetry {
-  Vec3 position = 1;        // m
-  Vec3 velocity = 2;        // m/s
-  Quaternion attitude = 3;
-  Vec3 angular_rate = 4;    // rad/s
+  optional uint64 timestamp_ms = 1;  // UNIX time in milliseconds for when the telemetry was generated.
+
+  Vec3 position = 2;        // m
+  Vec3 velocity = 3;        // m/s
+  Quaternion attitude = 4;
+  Vec3 angular_rate = 5;    // rad/s
 }
 
 // Overall system state
 // Periodic: 1 Hz + state change
 message SystemTelemetry {
-  optional FlightState state = 1;
-  optional HealthStatus health = 2;
+  optional uint64 timestamp_ms = 1;  // UNIX time in milliseconds for when the telemetry was generated.
 
-  repeated float cell_voltages = 3;   // V
+  optional FlightState state = 2;
+  optional HealthStatus health = 3;
 
-  repeated DeviceHealth devices = 4;
+  repeated float cell_voltages = 4;   // V
+
+  repeated DeviceHealth devices = 5;
 }
 
 // Communication Statistics
 // Periodic: 1 Hz
 message CommunicationStats {
-  optional uint32 tx_count = 1;
-  optional uint32 rx_count = 2;
-  optional uint32 crc_error_count = 3;
-  optional uint32 decode_error_count = 4;
+  optional uint64 timestamp_ms = 1;  // UNIX time in milliseconds for when the telemetry was generated.
+
+  optional uint32 tx_count = 2;
+  optional uint32 rx_count = 3;
+  optional uint32 crc_error_count = 4;
+  optional uint32 decode_error_count = 5;
 }

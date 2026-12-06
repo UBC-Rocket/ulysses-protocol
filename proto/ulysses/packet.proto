@@ -8,7 +8,9 @@ import "ulysses/telemetry.proto";
 message Packet {
   optional uint32 packet_sequence = 1;
 
-  // UNIX time in milliseconds for when the packet was sent, only used after the first time sync has been performed.
+  // UNIX time in milliseconds for when the packet was sent. 
+  // The timestamp is captured immediately before the packet is sent. 
+  // Only used after the first time sync has been performed.
   optional uint64 timestamp_ms = 2;
 
   oneof payload {
