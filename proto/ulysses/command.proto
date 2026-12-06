@@ -37,6 +37,23 @@ message SetConfig {
   optional float theta_max = 5;
 }
 
+// Request a clock sync from the FC. 
+message TimeSyncRequest {
+}
+
+// Response to a clock sync request. 
+message TimeSyncResponse {
+  optional uint32 command_sequence = 1;
+  optional uint64 received_uptime_ms = 2;   // Uptime of the FC when the request was received. 
+  optional uint64 transmit_uptime_ms = 3;   // Uptime of the FC when the response was transmitted.
+}
+
+// GCS calcutates the time offset between the GCS and FC and sends it to the FC.
+message SetTimeSync {
+  optional uint32 command_sequence = 1;
+  optional uint64 boot_time_unix_ms = 2;   // Time offset between the GCS and FC.
+}
+
 // Command response
 message CommandResponse {
   enum Result {

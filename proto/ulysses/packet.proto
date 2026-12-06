@@ -15,11 +15,14 @@ message Packet {
     ControllerTelemetry controller_telemetry = 4;
     CommunicationStats communication_stats = 5;
     CommandResponse command_response = 6;
+    TimeSyncResponse time_sync_response = 7;
 
     // Uplink
-    ActionCommand action = 7;
-    MoveCommand move = 8;
-    SetPIDGains set_pid_gains = 9;
-    SetConfig set_config = 10;
+    ActionCommand action = 8;
+    MoveCommand move = 9;
+    SetPIDGains set_pid_gains = 10;
+    SetConfig set_config = 11;
+    TimeSyncRequest time_sync_request = 12;
+    SetTimeSync set_time_sync = 13;
   }
 }
