@@ -43,15 +43,17 @@ message TimeSyncRequest {
 
 // Response to a clock sync request. 
 message TimeSyncResponse {
-  optional uint32 command_sequence = 1;
+  optional uint32 command_sequence = 1;     // Matches the sequence number of the request.
+
   optional uint64 received_uptime_ms = 2;   // Uptime of the FC when the request was received. 
   optional uint64 transmit_uptime_ms = 3;   // Uptime of the FC when the response was transmitted.
 }
 
 // GCS calcutates the time offset between the GCS and FC and sends it to the FC.
 message SetTimeSync {
-  optional uint32 command_sequence = 1;
-  optional uint64 boot_time_unix_ms = 2;   // Time offset between the GCS and FC.
+  optional uint32 sync_request_sequence = 1;  // Matches the sequence number of the request that prompted this sync.
+  
+  optional uint64 boot_time_unix_ms = 2;      // UNIX time in milliseconds when the FC booted.
 }
 
 // Command response
