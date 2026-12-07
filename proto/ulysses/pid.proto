@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package ulysses;
+
+message PID {
+  optional float kp = 1;
+  optional float ki = 2;
+  optional float kd = 3;
+  optional float integral_limit = 4;
+}

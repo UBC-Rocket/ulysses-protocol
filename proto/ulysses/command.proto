@@ -2,7 +2,8 @@ syntax = "proto3";
 
 package ulysses;
 
-import "ulysses/common.proto";
+import "ulysses/vector.proto";
+import "ulysses/pid.proto";
 
 // State change request 
 // TODO: implement once the state machine is determined
@@ -52,7 +53,7 @@ message TimeSyncResponse {
 // GCS calcutates the time offset between the GCS and FC and sends it to the FC.
 message SetTimeSync {
   optional uint32 sync_request_sequence = 1;  // Matches the sequence number of the request that prompted this sync.
-  
+
   optional uint64 boot_time_unix_ms = 2;      // UNIX time in milliseconds when the FC booted.
 }
 
