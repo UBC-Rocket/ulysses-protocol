@@ -4,6 +4,7 @@ package ulysses;
 
 import "ulysses/command.proto";
 import "ulysses/telemetry.proto";
+import "ulysses/time_sync.proto";
 
 message Packet {
   optional uint32 packet_sequence = 1;
